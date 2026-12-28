@@ -159,7 +159,7 @@ dd{margin-top:.15rem}
 .benefits li{display:flex;gap:.875rem}
 .benefits p{margin-top:.25rem}
 .benefits .icon{color:var(--blue);stroke-width:2.5;margin-top:.15rem}
-.quotes{display:grid;gap:2.75rem;grid-template-columns:repeat(3,1fr);margin-top:2.4rem}
+.quotes{display:grid;gap:2.75rem;grid-template-columns:repeat(2,1fr);margin-top:2.4rem}
 .quotes figure{border-top:2px solid #bdd4f2;padding-top:1.4rem}
 blockquote{font-size:1.075rem;line-height:1.65;letter-spacing:-.01em}
 figcaption{font-size:.92rem;color:var(--text);margin-top:1.175rem;font-weight:700}

@@ -6,7 +6,7 @@ const importCategories = {
   materials: 'Construction materials',
   tools: 'Tools & safety',
   industry: 'Hardware & industrial supplies',
-  farm: 'Agricultural machinery'
+  farm: 'Irrigation'
 };
 
 const importedProducts = [
@@ -42,17 +42,6 @@ const importedProducts = [
       'Matching a fitting': 'Send photos of the hinge open and closed beside a ruler, including the mounting plate.'
     },
     ask: ['Hinge type and dimensions', 'Finish and closing action', 'Quantity in pieces or pairs']
-  },
-  {
-    id: 'tractors', category: 'farm', image: 0, name: 'Tractors & tillers',
-    summary: 'Land preparation and field cultivation',
-    description: 'Compare a walk-behind tiller for smaller plots with a tractor for pulling implements, cultivating and moving loads.',
-    details: {
-      'Power': 'Ask about tractors from 20 to 80 HP. State your preferred engine power and drive type.',
-      'Field conditions': 'Tell us the crop, land area, soil type and slope so we can check the machine against the work.',
-      'Attachments': 'List implements you own or need, including hitch, working width and power take-off requirements.'
-    },
-    ask: ['Farm size, crop and terrain', 'Power and attachments', 'Number of machines']
   },
   {
     id: 'aluminum', category: 'materials', image: 1, name: 'Aluminum profiles & cladding',
@@ -93,7 +82,7 @@ const importedProducts = [
     description: 'Request a complete irrigation kit or matching components for an existing drip or sprinkler system.',
     details: {
       'Layout': 'Share a sketch with the plot dimensions, crop rows and distance from the water source.',
-      'Water supply': 'Include the available flow, operating pressure and pump model if known.',
+      'Water supply': 'Include the available flow rate and operating pressure if known.',
       'Components': 'List pipe diameters, emitter spacing, filters, valves and connectors required for each zone.'
     },
     ask: ['Crop, area and row spacing', 'Water source and flow', 'System type and components']
@@ -229,49 +218,5 @@ const importedProducts = [
       'Volume': 'Specify the order weight, packaging and whether it is a single purchase or a recurring requirement.'
     },
     ask: ['Metal, form and grade', 'Size and packaging', 'Weight and order frequency']
-  },
-  {
-    id: 'planters', category: 'farm', image: 1, name: 'Seed planters',
-    summary: 'Row planting and seed placement',
-    description: 'Compare planting equipment by crop, desired row spacing and compatibility with the tractor already on your farm.',
-    details: {
-      'Seed': 'List crops and seed sizes, including maize or small grains, so metering options can be checked.',
-      'Rows': 'Include the number of rows, spacing and desired planting depth range.',
-      'Connection': 'Provide tractor model, horsepower, hitch type and any fertilizer attachment requirements.'
-    },
-    ask: ['Crop and spacing', 'Tractor model and power', 'Rows and unit count']
-  },
-  {
-    id: 'harvesters', category: 'farm', image: 2, name: 'Harvesters',
-    summary: 'Crop collection and grain harvesting',
-    description: 'Identify a harvesting machine or attachment by crop type, field conditions and the area to cover each day.',
-    details: {
-      'Crop': 'Specify the crop and intended collection method. Coffee, teff and maize each need different equipment.',
-      'Capacity': 'Include hectares, target daily output and the available harvest window.',
-      'Configuration': 'Give the cutting or collection width, terrain and whether the equipment needs its own engine.'
-    },
-    ask: ['Crop, area and terrain', 'Daily capacity and configuration', 'Number of machines']
-  },
-  {
-    id: 'grain-equipment', category: 'farm', image: 4, name: 'Grain dryers & cleaners',
-    summary: 'Post-harvest drying, screening and sorting',
-    description: 'Select individual machines or a processing line to prepare harvested grain for storage or sale.',
-    details: {
-      'Capacity': 'State grain type and the required throughput in kilograms or tonnes per hour.',
-      'Drying': 'For a dryer, include the incoming and target moisture levels and available heat source.',
-      'Cleaning': 'For a cleaner, describe the material to remove, the required screen sizes and available power.'
-    },
-    ask: ['Crop and processing task', 'Throughput and power supply', 'Target moisture or grade']
-  },
-  {
-    id: 'generators-pumps', category: 'farm', image: 5, name: 'Generators & pumps',
-    summary: 'Water transfer, irrigation and backup power',
-    description: 'Request a water pump or a power unit for irrigation, farm buildings and off-grid operations.',
-    details: {
-      'Generators': 'Provide the running and starting loads, voltage, number of phases and expected daily run time.',
-      'Pumps': 'Give the required flow, total head, water source and pipe size.',
-      'Power source': 'Specify existing electrical supply or request diesel or solar options for your application.'
-    },
-    ask: ['Generator or pump and use', 'Load or flow and head', 'Energy source and quantity']
   }
 ];
