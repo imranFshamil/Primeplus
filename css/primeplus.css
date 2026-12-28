@@ -100,7 +100,7 @@ h3{font-size:1.45rem;letter-spacing:-.03em}
 .search:focus-within{outline:2px solid var(--blue);outline-offset:1px}
 .search input{min-width:0;width:100%;height:100%;outline:none;border:0;background:transparent;font-size:1rem;padding:0;color:var(--ink)}
 .search input::placeholder{color:#62738b}
-.filters{display:flex;align-items:stretch;gap:clamp(1.5rem,2.8vw,3.5rem);border-bottom:1px solid var(--rule);margin-bottom:1.875rem}
+.filters{display:flex;align-items:stretch;gap:clamp(1.25rem,2.35vw,3rem);border-bottom:1px solid var(--rule);margin-bottom:1.875rem}
 .filters button{display:inline-flex;align-items:center;justify-content:center;padding:1rem 0;gap:.55rem;font-weight:700;color:var(--muted);font-size:1rem;line-height:1.2;position:relative;letter-spacing:-.017em}
 .filters button:is(:hover,[aria-pressed="true"]){color:var(--blue)}
 .filters button[aria-pressed="true"]:after{content:"";background:var(--blue);height:3px;position:absolute;bottom:-1px;inset-inline:0;border-radius:3px 3px 0 0}
@@ -225,7 +225,7 @@ footer{background:#0b2240;color:#fff;padding-top:3.75rem}
   .hero h1{font-size:5.18vw}
   .lead{max-width:41vw}
   .products{gap:2rem 1.125rem}
-  .filters{gap:1.8rem}
+  .filters{gap:1rem;justify-content:space-between}
   .filters button{font-size:.95rem}
   .detail-text{padding-inline:2rem}
   .card-plus{right:.65rem;bottom:.65rem}
@@ -263,8 +263,10 @@ footer{background:#0b2240;color:#fff;padding-top:3.75rem}
   .footer-inner .brand{font-size:1.28rem}
   .footer-inner p,.footer-inner a:not(.brand){font-size:.9rem}
 }
-@media(min-width:761px) and (max-width:895px){
+@media(min-width:761px) and (max-width:940px){
   .filters .icon{display:none}
+}
+@media(min-width:761px) and (max-width:895px){
   .hero .button{padding-inline:.875rem}
 }
 @media(max-width:760px){

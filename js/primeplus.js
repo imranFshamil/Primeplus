@@ -84,9 +84,13 @@
   const more = $('#all-imports');
   const dialog = $('#product-detail');
   const normalize = text => text.toLowerCase().replace(/aluminium/g, 'aluminum')
-    .replace(/[^a-z0-9]+/g, ' ').trim();
+    .replace(/colour/g, 'color').replace(/(\d)\s*[x×]\s*(?=\d)/g, '$1 ')
+    .replace(/(\d)(mm|ml)\b/g, '$1 $2')
+    .match(/[a-z0-9]+(?:\.\d+)?/g)?.join(' ') || '';
+  // Match mixed ranges by product so a search for paint doesn't return wood glue.
+  const categoryTerms = { ...importCategories, finishes: 'finishes' };
   const searchIndex = new Map(importedProducts.map(item => [item.id, normalize([
-    item.name, item.summary, importCategories[item.category], item.description,
+    item.name, item.summary, categoryTerms[item.category], item.description,
     ...Object.keys(item.details), ...Object.values(item.details)
   ].join(' '))]));
   const imagePath = product => 'images/catalogue/' + product.category + '-' + product.image + '.webp';

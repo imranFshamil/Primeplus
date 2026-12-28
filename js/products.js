@@ -4,6 +4,7 @@
  */
 const importCategories = {
   materials: 'Construction materials',
+  finishes: 'Paint & adhesives',
   tools: 'Tools & safety',
   industry: 'Hardware & industrial supplies',
   farm: 'Irrigation'
@@ -42,6 +43,94 @@ const importedProducts = [
       'Matching a fitting': 'Send photos of the hinge open and closed beside a ruler, including the mounting plate.'
     },
     ask: ['Hinge type and dimensions', 'Finish and closing action', 'Quantity in pieces or pairs']
+  },
+  {
+    id: 'asmaco-spray-paint', category: 'finishes', image: 'asmaco-spray-paint', name: 'ASMACO Spray Paint',
+    summary: 'All-purpose aerosol for indoor and outdoor use',
+    description: 'ASMACO spray paint gives furniture, trim and small metal fittings a fresh coat of colour. Ask about shades and finishes for your surface.',
+    details: {
+      'Application': 'Tell us what you plan to paint and whether it will be indoors or outdoors.',
+      'Colour match': 'Send the shade name or colour code from the cap of a previous can.',
+      'Wholesale orders': 'List the number of cans or cartons for each colour and finish.'
+    },
+    ask: ['Colour code and finish', 'Surface and intended use', 'Cans or cartons per colour']
+  },
+  {
+    id: 'yalida-gypsum-screws', category: 'industry', image: 'yalida-screws', name: 'YALIDA Gypsum Screws',
+    summary: 'Black coarse-thread screws for drywall',
+    description: 'These black drywall screws fasten gypsum board to timber framing. The coarse thread grips the wood behind the board.',
+    details: {
+      'Size shown': '3.5 × 30 mm, measured by diameter and length.',
+      'Project details': 'Include the board thickness, number of layers and frame material so we can check the screw specification.',
+      'Carton shown': '20 boxes of 500 screws each, for a total of 10,000 screws in the 3.5 × 30 mm carton.'
+    },
+    ask: ['Diameter and length', 'Board thickness and frame material', 'Boxes or cartons per size']
+  },
+  {
+    id: 'unitint-stainer', category: 'finishes', image: 'unitint-stainer', name: 'UNITINT Universal Stainer',
+    summary: 'Concentrated colour for tinting paint',
+    description: 'UNITINT Universal Stainer is a liquid colourant for adjusting the shade of a compatible base paint.',
+    details: {
+      'Shade': 'Send the colour name or shade number on the bottle. A photo of the label helps with repeat orders.',
+      'Base paint': 'Include the type and brand of paint so we can check compatibility.',
+      'Packaging': 'Specify the bottle size and number of bottles or cartons for each colour.'
+    },
+    ask: ['Shade name or code', 'Base paint type and brand', 'Bottle size and quantity per shade']
+  },
+  {
+    id: 'asmaco-mdf-kit', category: 'finishes', image: 'asmaco-mdf-kit', name: 'ASMACO MDF Bond Kit',
+    summary: 'Super glue and activator for wood joints',
+    description: 'This two-part adhesive kit pairs super glue with a spray activator for quick assembly of MDF, wood and hardboard parts.',
+    details: {
+      'Kit contents': 'One squeeze bottle of adhesive and one aerosol can of activator.',
+      'Typical uses': 'Mitred corners, cabinet trim, decorative mouldings and small furniture repairs.',
+      'Ordering': 'For a repeat order, include the glue weight and activator volume printed on your kit.'
+    },
+    ask: ['Materials to join', 'Glue and activator sizes', 'Number of complete kits']
+  },
+  {
+    id: 'adhesives', category: 'finishes', image: 'fevicol', name: 'Fevicol Wood Adhesives',
+    summary: 'Wood glue for furniture and panel lamination',
+    description: 'Request Fevicol adhesives for furniture assembly, joinery or bonding decorative laminates to wood panels.',
+    details: {
+      'Materials': 'Tell us which surfaces you’re joining, such as timber, plywood, MDF or laminate.',
+      'Grade': 'Send the grade on your current pack or describe the intended use so we can check the right product.',
+      'Workshop orders': 'Include your preferred pack weight and quantity. For a production line, also list any press or resin requirements.'
+    },
+    ask: ['Surfaces and application', 'Fevicol grade, if known', 'Pack weight and quantity']
+  },
+  {
+    id: 'asmaco-pu-foam', category: 'finishes', image: 'asmaco-pu-foam', name: 'ASMACO Gold PU Foam',
+    summary: '750 ml expanding foam for gaps and insulation',
+    description: 'ASMACO Gold is a polyurethane foam for filling gaps and insulating openings around door and window frames.',
+    details: {
+      'Pack size': '750 ml aerosol can with an applicator straw.',
+      'Application': 'The foam expands into spaces between the frame and the surrounding wall.',
+      'Project quantities': 'For several openings, send the number of frames and the approximate gap width and depth.'
+    },
+    ask: ['Application', 'Number of openings and gap dimensions', 'Number of 750 ml cans or cartons']
+  },
+  {
+    id: 'asmaco-silicone', category: 'finishes', image: 'asmaco-silicone', name: 'ASMACO GP Silicone Sealant',
+    summary: 'General-purpose sealant for glass and metal',
+    description: 'This silicone sealant comes in a cartridge for sealing joints around glass panels, metal frames and fittings.',
+    details: {
+      'Surfaces': 'Include both materials in the joint, along with any coating on the metal.',
+      'Colour': 'Tell us the sealant colour you need to match the frame or glazing.',
+      'Packaging': 'Specify the cartridge size and number of cartridges or cartons required.'
+    },
+    ask: ['Joint surfaces', 'Colour and cartridge size', 'Number of cartridges or cartons']
+  },
+  {
+    id: 'asmaco-masking-tape', category: 'finishes', image: 'asmaco-masking-tape', name: 'ASMACO Masking Tape',
+    summary: 'General-purpose tape for clean paint edges',
+    description: 'ASMACO General Purpose Masking Tape covers trim and nearby surfaces while you paint. It also marks straight edges between colours.',
+    details: {
+      'Typical uses': 'Masking window frames, cabinet edges, skirting boards and door trim.',
+      'Roll dimensions': 'Specify the tape width in millimetres and roll length in metres.',
+      'Mixed orders': 'List the number of rolls or cartons for each width you need.'
+    },
+    ask: ['Surface and application', 'Tape width and roll length', 'Rolls or cartons per width']
   },
   {
     id: 'aluminum', category: 'materials', image: 1, name: 'Aluminum profiles & cladding',
@@ -185,17 +274,6 @@ const importedProducts = [
       'Matching': 'For a repeat order, include the previous sample, batch reference or an image of the installed finish.'
     },
     ask: ['Veneer or laminate and finish', 'Size and thickness', 'Sheet count or area']
-  },
-  {
-    id: 'adhesives', category: 'industry', image: 3, name: 'Resins & adhesives',
-    summary: 'Wood bonding, panel lamination and assembly',
-    description: 'Request industrial adhesives for MDF bonding, plywood lamination, joinery and composite production.',
-    details: {
-      'Application': 'Identify both surfaces and whether the product is for a press line or manual assembly.',
-      'Product requirements': 'Supply the existing grade, brand reference or manufacturer specification you need to match.',
-      'Packaging': 'Include pack weight, monthly volume and requirements for technical and safety data sheets.'
-    },
-    ask: ['Materials and application', 'Product grade or reference', 'Pack size and quantity']
   },
   {
     id: 'sheets', category: 'industry', image: 4, name: 'Plastic & composite sheets',
