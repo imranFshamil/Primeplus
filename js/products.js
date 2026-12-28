@@ -12,26 +12,32 @@ const importCategories = {
 
 const importedProducts = [
   {
-    id: 'mdf', category: 'materials', image: 0, name: 'MDF & UV boards',
-    summary: 'Cabinet doors, shelving and interior panels',
-    description: 'Choose raw MDF for painting or laminating, or ask for a UV-finished face for cabinet fronts and decorative panels.',
+    id: 'mdf', category: 'materials', image: 'prime-mdf', name: 'PRIME+ MDF & UV Boards',
+    summary: 'Four finishes for cabinetry and interior panels',
+    description: 'We import MDF boards under our Prime Plus brand. Look for the PRIME+ logo on the protective film. Select a photo to compare finishes.',
+    finishes: [
+      { id: 'marble', name: 'White marble effect' },
+      { id: 'linen', name: 'Light linen texture' },
+      { id: 'stone', name: 'Mixed stone pattern' },
+      { id: 'white', name: 'Solid white' }
+    ],
     details: {
-      'Finishes': 'Raw, woodgrain, solid colour or high gloss. Specify whether one or both sides need a finish.',
-      'Dimensions': 'Give the sheet length and width and the board thickness in millimetres. Shelf panels and drawer backs often need different thicknesses.',
-      'For a colour match': 'Attach a finish code or a photo of the panel you want to match.'
+      'Panel options': 'Ask about raw MDF for painting or laminating, or UV-finished panels for cabinet doors, wardrobes and shelving.',
+      'Dimensions': 'Include sheet length, width and thickness in millimetres, and the number of sheets.',
+      'Matching a finish': 'Select a sample photo for your quote or send a colour code. Tell us if you need one or both faces finished.'
     },
-    ask: ['Sheet size and thickness', 'Finish and colour', 'Number of sheets']
+    ask: ['Sheet size and thickness', 'Finish, colour and sides', 'Number of sheets']
   },
   {
-    id: 'drills', category: 'tools', image: 0, name: 'Power drills & drivers',
-    summary: 'Drilling and fastening on site or in the workshop',
-    description: 'A cordless drill-driver is useful for assembling cabinets and fitting hardware. For a fixed workstation, you can also request a corded drill.',
+    id: 'drills', category: 'tools', image: 'makute-drills', name: 'MAKUTE Drills & Drivers',
+    summary: 'Corded and cordless power drills for site and workshop use',
+    description: 'Our MAKUTE power tools include drills and drivers for building cabinets, fitting hardware and drilling on site.',
     details: {
       'Tool type': 'Drill-driver, impact driver or hammer drill. Tell us if you work with timber, metal or masonry.',
       'Specifications': 'Include chuck size, torque or speed range and the voltage of your existing battery system.',
       'Kit contents': 'Specify the bare tool or a set with batteries, charger, bits and carrying case.'
     },
-    ask: ['Tool type and material', 'Power or battery voltage', 'Kit contents and quantity']
+    ask: ['MAKUTE model or drill type', 'Power or battery voltage', 'Kit contents and quantity']
   },
   {
     id: 'hinges', category: 'industry', image: 0, name: 'Door & cabinet hinges',
@@ -68,14 +74,15 @@ const importedProducts = [
   },
   {
     id: 'unitint-stainer', category: 'finishes', image: 'unitint-stainer', name: 'UNITINT Universal Stainer',
+    comingSoon: true,
     summary: 'Concentrated colour for tinting paint',
-    description: 'UNITINT Universal Stainer is a liquid colourant for adjusting the shade of a compatible base paint.',
+    description: 'UNITINT Universal Stainer is a liquid colourant for tinting paint. Email us to ask when your shade will arrive.',
     details: {
-      'Shade': 'Send the colour name or shade number on the bottle. A photo of the label helps with repeat orders.',
+      'Shade': 'Include the colour name or shade number from the bottle if you have it.',
       'Base paint': 'Include the type and brand of paint so we can check compatibility.',
-      'Packaging': 'Specify the bottle size and number of bottles or cartons for each colour.'
+      'Packaging': 'Let us know your preferred bottle size and quantity for each colour.'
     },
-    ask: ['Shade name or code', 'Base paint type and brand', 'Bottle size and quantity per shade']
+    ask: ['Shade name or code', 'Type of base paint', 'Preferred bottle size and quantity']
   },
   {
     id: 'asmaco-mdf-kit', category: 'finishes', image: 'asmaco-mdf-kit', name: 'ASMACO MDF Bond Kit',
@@ -90,12 +97,13 @@ const importedProducts = [
   },
   {
     id: 'adhesives', category: 'finishes', image: 'fevicol', name: 'Fevicol Wood Adhesives',
+    comingSoon: true,
     summary: 'Wood glue for furniture and panel lamination',
-    description: 'Request Fevicol adhesives for furniture assembly, joinery or bonding decorative laminates to wood panels.',
+    description: 'Fevicol wood adhesives are for furniture assembly, joinery and bonding decorative laminates to wood panels. Ask when your preferred grade will arrive.',
     details: {
       'Materials': 'Tell us which surfaces you’re joining, such as timber, plywood, MDF or laminate.',
-      'Grade': 'Send the grade on your current pack or describe the intended use so we can check the right product.',
-      'Workshop orders': 'Include your preferred pack weight and quantity. For a production line, also list any press or resin requirements.'
+      'Grade': 'Send the grade on your current pack or describe how you plan to use the adhesive.',
+      'Packaging': 'Include your preferred pack weight and the quantity your workshop needs.'
     },
     ask: ['Surfaces and application', 'Fevicol grade, if known', 'Pack weight and quantity']
   },
@@ -221,26 +229,27 @@ const importedProducts = [
     ask: ['Mesh or fastener specification', 'Material grade and finish', 'Sheet and piece counts']
   },
   {
-    id: 'grinders', category: 'tools', image: 1, name: 'Angle grinders',
+    id: 'grinders', category: 'tools', image: 'makute-grinders', name: 'MAKUTE Angle Grinders',
     summary: 'Cutting, grinding and surface preparation',
-    description: 'Compare compact grinders for workshop finishing with larger models for cutting and fabrication.',
+    description: 'Compare MAKUTE angle grinders for workshop finishing with larger models for cutting and fabrication. Match the disc size and power to your work.',
     details: {
       'Disc size': 'Tell us whether you need a 115, 125, 180 or 230 mm tool, or specify another diameter.',
       'Motor': 'Include the wattage or battery platform, supply voltage and whether you need variable speed.',
       'Accessories': 'List required guards, handles and accessories by model or part number.'
     },
-    ask: ['Disc diameter and power', 'Model or speed requirements', 'Quantity and accessories']
+    ask: ['Disc diameter and power', 'MAKUTE model or speed requirements', 'Quantity and accessories']
   },
   {
-    id: 'saws', category: 'tools', image: 2, name: 'Saws & cutting machines',
-    summary: 'Circular saws, mitre saws and cut-off machines',
-    description: 'Find a portable saw for sheet material, a mitre saw for repeat angle cuts, or a cut-off machine for a fabrication shop.',
+    id: 'saws', category: 'tools', image: 'makute-saws', name: 'MAKUTE Saws & Cutting Machines',
+    summary: 'MS006 255 mm mitre saw, circular saws and cut-off machines',
+    description: 'The MAKUTE MS006 mitre saw has a 255 mm blade and an 1800 W motor for angled cuts. We also import MAKUTE circular saws and cut-off machines.',
+    sheet: { file: 'makute-ms006.webp', label: 'View MS006 specifications' },
     details: {
-      'Material': 'Describe the timber, sheet or metal section and the maximum dimensions you need to cut.',
-      'Machine': 'Specify handheld, bench, fixed or sliding configuration and the required cutting capacity.',
-      'Accessories': 'Include motor power, blade diameter and bore, and any replacement blades on the order.'
+      'MS006 motor': '1800 W input power and 5,300 rpm no-load speed.',
+      'Power supply': '220 to 240 V AC, 50/60 Hz, with a 3 m cable.',
+      'Other models': 'For a different saw, include the material, maximum cut size and blade diameter in your request.'
     },
-    ask: ['Machine type and application', 'Cut capacity and blade size', 'Quantity']
+    ask: ['MAKUTE MS006 or other model', 'Material and cut dimensions', 'Quantity and accessories']
   },
   {
     id: 'hand-tools', category: 'tools', image: 3, name: 'Construction hand tools',

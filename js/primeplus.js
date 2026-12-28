@@ -84,14 +84,17 @@
   const more = $('#all-imports');
   const dialog = $('#product-detail');
   const normalize = text => text.toLowerCase().replace(/aluminium/g, 'aluminum')
+    .replace(/unitent/g, 'unitint').replace(/fevcol/g, 'fevicol')
+    .replace(/prime\s*plus/g, 'prime').replace(/miter/g, 'mitre')
     .replace(/colour/g, 'color').replace(/(\d)\s*[x×]\s*(?=\d)/g, '$1 ')
-    .replace(/(\d)(mm|ml)\b/g, '$1 $2')
+    .replace(/(\d)(mm|ml|w)\b/g, '$1 $2')
     .match(/[a-z0-9]+(?:\.\d+)?/g)?.join(' ') || '';
   // Match mixed ranges by product so a search for paint doesn't return wood glue.
   const categoryTerms = { ...importCategories, finishes: 'finishes' };
   const searchIndex = new Map(importedProducts.map(item => [item.id, normalize([
     item.name, item.summary, categoryTerms[item.category], item.description,
-    ...Object.keys(item.details), ...Object.values(item.details)
+    ...Object.keys(item.details), ...Object.values(item.details),
+    ...(item.finishes || []).map(finish => finish.name), item.comingSoon ? 'coming soon' : ''
   ].join(' '))]));
   const imagePath = product => 'images/catalogue/' + product.category + '-' + product.image + '.webp';
   let category = 'all';
@@ -101,12 +104,18 @@
     card.type = 'button';
     card.className = 'product';
     card.dataset.product = item.id;
-    card.setAttribute('aria-label', 'View ' + item.name);
+    card.setAttribute('aria-label', 'View ' + item.name + (item.comingSoon ? ', coming soon' : ''));
     card.setAttribute('aria-haspopup', 'dialog');
     card.innerHTML = '<span class="product-photo"><img alt="" width="512" height="512" loading="lazy">' +
       '<span class="card-plus" aria-hidden="true"></span></span>' +
       '<span class="product-name"></span><span class="summary"></span>';
     card.querySelector('img').src = imagePath(item);
+    if (item.comingSoon) {
+      const badge = document.createElement('span');
+      badge.className = 'availability';
+      badge.textContent = 'Coming soon';
+      card.querySelector('.product-photo').append(badge);
+    }
     card.querySelector('.product-name').textContent = item.name;
     card.querySelector('.summary').textContent = item.summary;
     return card;
@@ -148,11 +157,92 @@
     search.focus();
   });
 
+  function productEmail(item, finish) {
+    const prompts = item.ask.map(field => field + ': ');
+    const body = ['Hello PrimePlus,', ''];
+    if (item.comingSoon) {
+      body.push('Please let me know when ' + item.name + ' will be available.', '', ...prompts);
+    } else {
+      body.push('Please quote for ' + item.name + ' and confirm availability.', '');
+      if (finish) body.push('Reference photo: ' + finish.name);
+      body.push(...prompts, 'Delivery location: ', 'Required date: ');
+    }
+    body.push('', 'Name and phone: ');
+    const subject = item.comingSoon ? 'Arrival inquiry for ' : 'Quote request for ';
+    return emailLink(subject + item.name, body.join('\r\n'));
+  }
+
+  function setProductLinks(item, finish) {
+    $('#product-inquiry').href = productEmail(item, finish);
+    $('#copy-product span').textContent = 'Copy link';
+    $('#copy-status').textContent = '';
+    const share = new URL('Imports.html', window.location.href);
+    share.searchParams.set('product', item.id);
+    if (finish) share.searchParams.set('finish', finish.id);
+    $('#copy-product').dataset.url = share.href;
+  }
+
+  function showProductImages(item) {
+    const image = $('#detail-image');
+    const gallery = $('#finish-gallery');
+    const options = $('#finish-options');
+    options.replaceChildren();
+    gallery.hidden = !item.finishes;
+    image.closest('.detail-photo').classList.toggle('has-finishes', Boolean(item.finishes));
+    if (!item.finishes) {
+      image.src = imagePath(item);
+      image.alt = '';
+      setProductLinks(item);
+      return;
+    }
+
+    const photo = finish => 'images/catalogue/prime-' + finish.id + '.webp';
+    function showFinish(finish) {
+      image.src = photo(finish);
+      image.alt = 'PRIME+ MDF board, ' + finish.name.toLowerCase();
+      $('#finish-name').textContent = finish.name;
+      for (const button of options.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.finish === finish.id));
+      }
+      setProductLinks(item, finish);
+    }
+    for (const finish of item.finishes) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.finish = finish.id;
+      button.setAttribute('aria-label', finish.name);
+      const thumb = document.createElement('img');
+      thumb.src = photo(finish);
+      thumb.alt = '';
+      button.append(thumb);
+      button.addEventListener('click', () => {
+        const url = new URL(window.location.href);
+        url.searchParams.set('finish', finish.id);
+        history.replaceState(history.state, '', url);
+        showFinish(finish);
+      });
+      options.append(button);
+    }
+    const id = new URLSearchParams(window.location.search).get('finish');
+    showFinish(item.finishes.find(finish => finish.id === id) || item.finishes[0]);
+  }
+
   function openProduct(item) {
-    $('#detail-image').src = imagePath(item);
+    showProductImages(item);
     $('#product-name').textContent = item.name;
     $('#product-category').textContent = importCategories[item.category];
+    $('#detail-status').hidden = !item.comingSoon;
+    $('#product-inquiry span').textContent = item.comingSoon ? 'Ask about arrival' : 'Request a quote';
     $('#product-description').textContent = item.description;
+    if (item.sheet) {
+      const link = document.createElement('a');
+      link.href = 'images/catalogue/' + item.sheet.file;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = item.sheet.label;
+      link.setAttribute('aria-label', item.sheet.label + ' (opens in a new tab)');
+      $('#product-description').append(link);
+    }
     const specs = $('#product-specs');
     specs.replaceChildren();
     for (const [heading, value] of Object.entries(item.details)) {
@@ -162,14 +252,6 @@
       content.textContent = value;
       specs.append(title, content);
     }
-    const body = ['Hello PrimePlus,', '', 'Please quote for ' + item.name + ' and confirm availability.',
-      '', ...item.ask.map(field => field + ': '), 'Delivery location: ', 'Required date: ', '', 'Name and phone: '];
-    $('#product-inquiry').href = emailLink('Quote request for ' + item.name, body.join('\r\n'));
-    $('#copy-product span').textContent = 'Copy link';
-    $('#copy-status').textContent = '';
-    const share = new URL('Imports.html', window.location.href);
-    share.searchParams.set('product', item.id);
-    $('#copy-product').dataset.url = share.href;
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   }
@@ -194,10 +276,11 @@
     const item = importedProducts.find(entry => entry.id === trigger.dataset.product);
     if (!item) return;
     if (typeof dialog.showModal !== 'function') {
-      window.location.href = emailLink('Quote request for ' + item.name, item.ask.join('\r\n'));
+      window.location.href = productEmail(item);
       return;
     }
     const url = new URL(window.location.href);
+    url.searchParams.delete('finish');
     url.searchParams.set('product', item.id);
     history.pushState({ openedProduct: true }, '', url);
     openProduct(item);
@@ -208,6 +291,7 @@
       history.back();
     } else {
       url.searchParams.delete('product');
+      url.searchParams.delete('finish');
       history.replaceState(null, '', url);
       dialog.close();
     }
