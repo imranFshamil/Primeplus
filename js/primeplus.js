@@ -85,6 +85,8 @@
   const dialog = $('#product-detail');
   const normalize = text => text.toLowerCase().replace(/aluminium/g, 'aluminum')
     .replace(/unitent/g, 'unitint').replace(/fevcol/g, 'fevicol')
+    // Match "hand tools" as a phrase, even when a power tool mentions handles.
+    .replace(/\bhand[\s-]*tool/g, 'handtool').replace(/\bspraypaint/g, 'spray paint')
     .replace(/prime\s*plus/g, 'prime').replace(/miter/g, 'mitre')
     .replace(/colour/g, 'color').replace(/(\d)\s*[x×]\s*(?=\d)/g, '$1 ')
     .replace(/(\d)(mm|ml|w)\b/g, '$1 $2')

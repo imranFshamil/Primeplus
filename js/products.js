@@ -40,15 +40,15 @@ const importedProducts = [
     ask: ['MAKUTE model or drill type', 'Power or battery voltage', 'Kit contents and quantity']
   },
   {
-    id: 'hinges', category: 'industry', image: 0, name: 'Door & cabinet hinges',
-    summary: 'Hardware for doors, wardrobes and cabinets',
-    description: 'Match a visible door hinge to the leaf and frame, or choose concealed cup hinges for a flush cabinet front.',
+    id: 'hand-tools', category: 'tools', image: 'kaku-hand-tools', name: 'KAKU Hand Tools',
+    summary: 'Pliers, cutters, socket sets and caulking guns',
+    description: 'We import KAKU hand tools for construction, installation and workshop repairs. Request individual pieces or a set in the sizes you use.',
     details: {
-      'Door fittings': 'Butt, H and T hinges. Include open width, leaf length, thickness and the screw-hole pattern.',
-      'Cabinet fittings': 'Specify full overlay, half overlay or inset, plus the opening angle and whether you need soft close.',
-      'Matching a fitting': 'Send photos of the hinge open and closed beside a ruler, including the mounting plate.'
+      'Cutting and gripping': 'Choose from combination pliers, long-nose pliers, bolt cutters, wire strippers and glass cutters.',
+      'Assembly and measuring': 'Ask about socket sets, hex keys, wrenches, hammers, spirit levels and measuring tapes.',
+      'Sealing and surface preparation': 'Caulking guns apply sealant. Scrapers, wire brushes and cup brushes help remove old coatings.'
     },
-    ask: ['Hinge type and dimensions', 'Finish and closing action', 'Quantity in pieces or pairs']
+    ask: ['KAKU tool or set', 'Size or model', 'Quantity per item']
   },
   {
     id: 'asmaco-spray-paint', category: 'finishes', image: 'asmaco-spray-paint', name: 'ASMACO Spray Paint',
@@ -73,6 +73,17 @@ const importedProducts = [
     ask: ['Diameter and length', 'Board thickness and frame material', 'Boxes or cartons per size']
   },
   {
+    id: 'must-spray-paint', category: 'finishes', image: 'must-spray-paint', name: 'MUST Spray Paint',
+    summary: 'Aerosol paint for touch-ups and decorative finishes',
+    description: 'We import MUST spray paint for workshop and finishing jobs. For a repeat order, send a photo of the label so we can match the shade.',
+    details: {
+      'Colour and finish': 'Include the shade name or colour code from the can and the finish you need.',
+      'Surface': 'Tell us what you’re painting so we can check which product suits the surface.',
+      'Wholesale quantities': 'List the number of cans or cartons for each shade. We’ll confirm pack sizes and availability with your quote.'
+    },
+    ask: ['MUST colour code and finish', 'Surface to paint', 'Cans or cartons per shade']
+  },
+  {
     id: 'unitint-stainer', category: 'finishes', image: 'unitint-stainer', name: 'UNITINT Universal Stainer',
     comingSoon: true,
     summary: 'Concentrated colour for tinting paint',
@@ -85,17 +96,6 @@ const importedProducts = [
     ask: ['Shade name or code', 'Type of base paint', 'Preferred bottle size and quantity']
   },
   {
-    id: 'asmaco-mdf-kit', category: 'finishes', image: 'asmaco-mdf-kit', name: 'ASMACO MDF Bond Kit',
-    summary: 'Super glue and activator for wood joints',
-    description: 'This two-part adhesive kit pairs super glue with a spray activator for quick assembly of MDF, wood and hardboard parts.',
-    details: {
-      'Kit contents': 'One squeeze bottle of adhesive and one aerosol can of activator.',
-      'Typical uses': 'Mitred corners, cabinet trim, decorative mouldings and small furniture repairs.',
-      'Ordering': 'For a repeat order, include the glue weight and activator volume printed on your kit.'
-    },
-    ask: ['Materials to join', 'Glue and activator sizes', 'Number of complete kits']
-  },
-  {
     id: 'adhesives', category: 'finishes', image: 'fevicol', name: 'Fevicol Wood Adhesives',
     comingSoon: true,
     summary: 'Wood glue for furniture and panel lamination',
@@ -106,6 +106,28 @@ const importedProducts = [
       'Packaging': 'Include your preferred pack weight and the quantity your workshop needs.'
     },
     ask: ['Surfaces and application', 'Fevicol grade, if known', 'Pack weight and quantity']
+  },
+  {
+    id: 'hinges', category: 'industry', image: 0, name: 'Door & cabinet hinges',
+    summary: 'Hardware for doors, wardrobes and cabinets',
+    description: 'Match a visible door hinge to the leaf and frame, or choose concealed cup hinges for a flush cabinet front.',
+    details: {
+      'Door fittings': 'Butt, H and T hinges. Include open width, leaf length, thickness and the screw-hole pattern.',
+      'Cabinet fittings': 'Specify full overlay, half overlay or inset, plus the opening angle and whether you need soft close.',
+      'Matching a fitting': 'Send photos of the hinge open and closed beside a ruler, including the mounting plate.'
+    },
+    ask: ['Hinge type and dimensions', 'Finish and closing action', 'Quantity in pieces or pairs']
+  },
+  {
+    id: 'asmaco-mdf-kit', category: 'finishes', image: 'asmaco-mdf-kit', name: 'ASMACO MDF Bond Kit',
+    summary: 'Super glue and activator for wood joints',
+    description: 'This two-part adhesive kit pairs super glue with a spray activator for quick assembly of MDF, wood and hardboard parts.',
+    details: {
+      'Kit contents': 'One squeeze bottle of adhesive and one aerosol can of activator.',
+      'Typical uses': 'Mitred corners, cabinet trim, decorative mouldings and small furniture repairs.',
+      'Ordering': 'For a repeat order, include the glue weight and activator volume printed on your kit.'
+    },
+    ask: ['Materials to join', 'Glue and activator sizes', 'Number of complete kits']
   },
   {
     id: 'asmaco-pu-foam', category: 'finishes', image: 'asmaco-pu-foam', name: 'ASMACO Gold PU Foam',
@@ -250,17 +272,6 @@ const importedProducts = [
       'Other models': 'For a different saw, include the material, maximum cut size and blade diameter in your request.'
     },
     ask: ['MAKUTE MS006 or other model', 'Material and cut dimensions', 'Quantity and accessories']
-  },
-  {
-    id: 'hand-tools', category: 'tools', image: 3, name: 'Construction hand tools',
-    summary: 'Hammers, wrenches, levels and measuring tools',
-    description: 'Purchase individual tools for replacement or put together a repeatable kit for each member of your crew.',
-    details: {
-      'Assembly': 'List wrench sizes, hammer weights and preferred handle materials.',
-      'Measuring': 'Specify tape lengths, spirit level sizes and metric or dual markings.',
-      'Sets': 'Provide the contents of one complete kit, the number of kits and any case requirements.'
-    },
-    ask: ['Tool list and sizes', 'Individual pieces or sets', 'Quantity per item']
   },
   {
     id: 'barriers', category: 'tools', image: 5, name: 'Safety signage & barriers',
